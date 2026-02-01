@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SECURITY ALERT</title>
+    <style>
+        body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; background-color: #000; }
+
+        /* Scam Page Styles */
+        #scam-layer {
+            position: fixed; width: 100%; height: 100%; background: #cc0000;
+            color: white; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; z-index: 10;
+        }
+        .scam-btn {
+            background: white; color: #cc0000; border: none; padding: 15px 30px;
+            font-weight: bold; font-size: 20px; cursor: pointer; margin-top: 20px;
+        }
+
+        /* Proposal Page Styles */
+        #proposal-layer {
+            position: fixed; width: 100%; height: 100%; background: #fff0f5;
+            display: none; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; color: #d63384; opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        .btn-container { margin-top: 30px; position: relative; width: 300px; height: 100px; }
+        
+        button.choice-btn {
+            padding: 15px 40px; font-size: 1.2rem; border: none; border-radius: 50px;
+            cursor: pointer; font-weight: bold; position: absolute; transition: all 0.2s ease;
+        }
+
+        #yes-btn { background-color: #ff4d6d; color: white; left: 0; }
+        
+        #no-btn { background-color: #6c757d; color: white; right: 0; z-index: 999; }
+
+        .heart { font-size: 80px; animation: beat .3s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+    <div id="scam-layer">
+        <div style="font-size: 80px;">⚠️</div>
+        <h1>CRITICAL SYSTEM ERROR</h1>
+        <p>Your connection is not private. Malicious heart-ware detected.</p>
+        <button class="scam-btn" onclick="startReveal()">REPAIR CONNECTION</button>
+    </div>
+
+    <div id="proposal-layer">
+        <div class="heart">❤️</div>
+        <h1 id="main-text">Will you be my Valentine?</h1>
+        <p id="sub-text">There is no "escape" from this one.</p>
+        
+        <div class="btn-container">
+            <button id="yes-btn" class="choice-btn" onclick="celebrate()">YES</button>
+            <button id="no-btn" class="choice-btn" onmouseover="moveNo()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        function startReveal() {
+            document.getElementById('scam-layer').style.display = 'none';
+            const proposal = document.getElementById('proposal-layer');
+            proposal.style.display = 'flex';
+            setTimeout(() => { proposal.style.opacity = '1'; }, 100);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            // Calculate random positions within the visible window
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            // Move the button to a fixed position on the screen so it escapes the container
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('no-btn').style.display = 'none';
+            document.getElementById('yes-btn').style.transform = 'scale(2)';
+            document.getElementById('main-text').innerHTML = "I KNEW YOU'D SAY YES! 💖";
+            document.getElementById('sub-text').innerHTML = "Preparing for the best Valentine's Day ever...";
+            document.body.style.backgroundColor = "#ffb3c1";
+            
+            // Optional: Launch some confetti or alerts
+            setTimeout(() => {
+                alert("Love Protocol Successfully Installed. See you on Feb 14th!");
+            }, 500);
+        }
+    </script>
+</body>
+</html>
